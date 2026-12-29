@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "sonicexe:cracked_dirt",
+    "sonicexe:infected_dirt",
+    "sonicexe:cracked_grass",
+    "sonicexe:infected_grass",
+    "sonicexe:cracked_sand",
+    "sonicexe:infected_sand"
+  ]
+}
