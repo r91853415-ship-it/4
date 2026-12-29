@@ -55,15 +55,23 @@ public final class InfectedMobs {
     public static void init() {
         // бросок на заражение: один раз на моба
         ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
-            expression type ServerWorld is a subtype of pattern type ServerWorld
-            if (world.getRegistryKey() != World.OVERWORLD || m.getCommandTags().contains(TAG_CHECKED) || !eligible(m)) return;
-            int stage = Infection.stageNow(sw.getServer());
-            if (stage < 2) return;                                   // до заражения моб не помечается, бросок будет позже
-            m.addCommandTag(TAG_CHECKED);
-            int chance = stage >= 4 ? 50 : stage == 3 ? 25 : 8;
-            if (m instanceof AnimalEntity) chance += 4;
-            if (sw.random.nextInt(100) < chance) infect(m);
-        });
+    if (!(entity instanceof MobEntity m)) return;
+
+    if (world.getRegistryKey() != World.OVERWORLD
+            || m.getCommandTags().contains(TAG_CHECKED)
+            || !eligible(m)) return;
+
+    int stage = Infection.stageNow(world.getServer());
+    if (stage < 2) return;
+
+    m.addCommandTag(TAG_CHECKED);
+    int chance = stage >= 4 ? 50 : stage == 3 ? 25 : 8;
+
+    if (m instanceof AnimalEntity) chance += 4;
+
+    if (world.random.nextInt(100) < chance) infect(m);
+});
+
 
         // животные: дроп 0-1 (предметы появляются при смерти, оставляем не более одного, с шансом 50%)
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
