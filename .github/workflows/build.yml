@@ -1,0 +1,72 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Проверка файлов проекта
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          missing=0
+
+          while IFS= read -r file || [ -n "$file" ]; do
+            [ -z "$file" ] && continue
+
+            if [ ! -f "$file" ]; then
+              echo "::error::Нет файла $file"
+              missing=1
+            fi
+          done < tools/src_manifest.txt
+
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Не все файлы проекта загружены в репозиторий"
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.5"
+
+      - name: Build
+        run: gradle --no-daemon clean build
+
+      - name: Проверка JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          JAR=$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)
+
+          if [ -z "$JAR" ]; then
+            echo "::error::JAR не создан"
+            exit 1
+          fi
+
+          unzip -Z1 "$JAR" | grep -Fxq "fabric.mod.json"
+          unzip -Z1 "$JAR" | grep -Fxq "dev/sonicexe/SonicExeMod.class"
+
+          echo "Сборка успешна: $JAR"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sonicexe-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
