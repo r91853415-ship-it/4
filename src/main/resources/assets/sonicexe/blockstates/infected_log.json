@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "sonicexe:block/infected_log"
+    },
+    "axis=z": {
+      "model": "sonicexe:block/infected_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "sonicexe:block/infected_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

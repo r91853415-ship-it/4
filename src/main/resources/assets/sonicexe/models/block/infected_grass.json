@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "sonicexe:block/infected_grass",
+    "side": "sonicexe:block/infected_dirt",
+    "bottom": "sonicexe:block/infected_dirt"
+  }
+}

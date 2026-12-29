@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "sonicexe:block/crystal_tall_lower"
+      },
+      {
+        "model": "sonicexe:block/crystal_tall_lower",
+        "y": 90
+      },
+      {
+        "model": "sonicexe:block/crystal_tall_lower",
+        "y": 180
+      },
+      {
+        "model": "sonicexe:block/crystal_tall_lower",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "sonicexe:block/crystal_tall_upper"
+      },
+      {
+        "model": "sonicexe:block/crystal_tall_upper",
+        "y": 90
+      },
+      {
+        "model": "sonicexe:block/crystal_tall_upper",
+        "y": 180
+      },
+      {
+        "model": "sonicexe:block/crystal_tall_upper",
+        "y": 270
+      }
+    ]
+  }
+}

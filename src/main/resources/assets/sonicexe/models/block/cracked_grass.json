@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "sonicexe:block/cracked_grass",
+    "side": "sonicexe:block/cracked_dirt",
+    "bottom": "sonicexe:block/cracked_dirt"
+  }
+}

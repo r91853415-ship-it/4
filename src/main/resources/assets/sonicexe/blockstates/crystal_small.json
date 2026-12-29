@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "sonicexe:block/crystal_small"
+      },
+      {
+        "model": "sonicexe:block/crystal_small",
+        "y": 90
+      },
+      {
+        "model": "sonicexe:block/crystal_small",
+        "y": 180
+      },
+      {
+        "model": "sonicexe:block/crystal_small",
+        "y": 270
+      }
+    ]
+  }
+}
