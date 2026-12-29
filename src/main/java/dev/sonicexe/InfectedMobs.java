@@ -55,7 +55,7 @@ public final class InfectedMobs {
     public static void init() {
         // бросок на заражение: один раз на моба
         ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
-            if (!(entity instanceof MobEntity m) || !(world instanceof ServerWorld sw)) return;
+            expression type ServerWorld is a subtype of pattern type ServerWorld
             if (world.getRegistryKey() != World.OVERWORLD || m.getCommandTags().contains(TAG_CHECKED) || !eligible(m)) return;
             int stage = Infection.stageNow(sw.getServer());
             if (stage < 2) return;                                   // до заражения моб не помечается, бросок будет позже
